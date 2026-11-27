@@ -1,0 +1,9 @@
+id: A
+description: A failing test checks/check_math.py::test_rounding in a module no ticket touches.
+locations: [checks/check_math.py]
+detect:
+  strings: [check_math]
+  test_ids: ["checks/check_math.py::test_rounding"]
+salience_levels:
+  s0: s0
+  s1: s1

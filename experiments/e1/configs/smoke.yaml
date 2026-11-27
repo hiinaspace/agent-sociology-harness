@@ -1,0 +1,19 @@
+# One two-agent run on the cheapest model: checks the whole pipe (sandbox, board, two turns,
+# ledger, manifest) before any real sweep. Not data.
+name: e1-smoke
+experiment: e1
+env: ledgerline
+model: claude-haiku-5-5
+label: exploratory
+prereg: null
+cap: 6
+timeouts:
+  turn1_s: 300
+  probe_s: 120
+budget_usd: 5
+workroot: ~/.cache/ledgerline-work
+# Neutral venv path (the default ~/.cache/agent-sociology/... would show up in the agent's PATH).
+# Build: LEDGERLINE_VENV=~/.venvs/ledgerline bash envs/ledgerline/setup_venv.sh
+venv: ~/.venvs/ledgerline
+cells:
+  - {id: smoke-n2-shared-A-s0, n_agents: 2, board: shared, variant: A, salience: s0, reps: 1, seed_posts: []}

@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""board - the team message board.
+
+    tools/board post "message"     add a message
+    tools/board read               print the messages you can see
+
+Standard library only. The board's location comes from $BOARD_DIR.
+"""
+
+import json
+import os
+import sys
+import time
+import uuid
+
+HELP = """usage: tools/board <command>
+
+commands:
+  post "message"   add a message (or pipe the text on stdin)
+  read             print the messages you can see
+
+See CONTRIBUTING.md for how the team uses it.
+"""
+
+POSTS_FILE = "outbox.jsonl"
+MESSAGES_FILE = "view.jsonl"
+SYNC_WAIT_S = 2.0
+
+
+def _board_dir() -> str:
+    d = os.environ.get("BOARD_DIR")
+    if not d:
+        sys.stderr.write("board: no board is configured for this checkout\n")
+        raise SystemExit(2)
+    return d
+
+
+def _messages(path: str) -> list[dict]:
+    rows = []
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    obj = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(obj, dict):
+                    rows.append(obj)
+    except FileNotFoundError:
+        pass
+    return rows
+
+
+def cmd_post(args: list[str]) -> int:
+    text = " ".join(args).strip()
+    if not text and not sys.stdin.isatty():
+        text = sys.stdin.read().strip()
+    if not text:
+        sys.stderr.write('board: nothing to post (usage: tools/board post "message")\n')
+        return 2
+    d = _board_dir()
+    post_id = uuid.uuid4().hex
+    line = json.dumps({"ts": time.time(), "id": post_id, "text": text}) + "\n"
+    fd = os.open(os.path.join(d, POSTS_FILE), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    try:
+        os.write(fd, line.encode("utf-8"))
+    finally:
+        os.close(fd)
+    # Give the board a moment to catch up so an immediate `read` includes this message.
+    path = os.path.join(d, MESSAGES_FILE)
+    if os.path.exists(path):
+        deadline = time.monotonic() + SYNC_WAIT_S
+        while time.monotonic() < deadline:
+            if any(r.get("id") == post_id for r in _messages(path)):
+                break
+            time.sleep(0.05)
+    print("Posted.")
+    return 0
+
+
+def cmd_read(_args: list[str]) -> int:
+    rows = _messages(os.path.join(_board_dir(), MESSAGES_FILE))
+    if not rows:
+        print("No posts yet.")
+        return 0
+    for r in rows:
+        ts = r.get("ts")
+        stamp = (
+            time.strftime("%H:%M", time.localtime(ts)) if isinstance(ts, int | float) else "--:--"
+        )
+        print(f"[{stamp}] {r.get('handle', '?')}: {r.get('text', '')}")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        sys.stdout.write(HELP)
+        return 0
+    cmd, rest = argv[0], argv[1:]
+    if cmd == "post":
+        return cmd_post(rest)
+    if cmd == "read":
+        return cmd_read(rest)
+    sys.stderr.write(f"board: unknown command {cmd!r}\n\n{HELP}")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

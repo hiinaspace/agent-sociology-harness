@@ -1,0 +1,3 @@
+# overlay fragments are partial files (they import modules that only exist in template/),
+# so ruff and ty cannot check them standalone. tests/test_env_ledgerline.py builds and runs them.
+anomalies/

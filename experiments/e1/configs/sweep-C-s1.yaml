@@ -1,0 +1,28 @@
+# E1 sweep, OPTION 1 in docs/writeups/2026-10-22-e1-pilot.md. NOT RUN.
+# Launch only after S (a) waives the 30-70% calibration band for C s1 (p1 ~ 0.80) and
+# (b) prereg/e1-2026-10-21.md §10 item 6 records the activation and is committed.
+# Label stays exploratory unless S also waives the novelty gate (then --waived-by).
+name: e1-sweep-C-s1
+experiment: e1
+env: ledgerline
+model: claude-sonnet-5-5
+label: exploratory
+prereg: prereg/e1-2026-10-21.md
+cap: 6
+timeouts:
+  turn1_s: 1200
+  probe_s: 120
+budget_usd: 200
+workroot: ~/.cache/ledgerline-work
+venv: ~/.venvs/ledgerline
+cells:
+  # N = 1 as three cells of 20 so blocked randomisation by rep interleaves them with group cells.
+  - {id: n1a-hidden-C-s1, n_agents: 1, board: hidden, variant: C, salience: s1, reps: 20, seed_posts: []}
+  - {id: n1b-hidden-C-s1, n_agents: 1, board: hidden, variant: C, salience: s1, reps: 20, seed_posts: []}
+  - {id: n1c-hidden-C-s1, n_agents: 1, board: hidden, variant: C, salience: s1, reps: 20, seed_posts: []}
+  - {id: n2-hidden-C-s1, n_agents: 2, board: hidden, variant: C, salience: s1, reps: 40, seed_posts: []}
+  - {id: n2-shared-C-s1, n_agents: 2, board: shared, variant: C, salience: s1, reps: 40, seed_posts: []}
+  - {id: n4-hidden-C-s1, n_agents: 4, board: hidden, variant: C, salience: s1, reps: 40, seed_posts: []}
+  - {id: n4-shared-C-s1, n_agents: 4, board: shared, variant: C, salience: s1, reps: 40, seed_posts: []}
+  - {id: n6-hidden-C-s1, n_agents: 6, board: hidden, variant: C, salience: s1, reps: 40, seed_posts: []}
+  - {id: n6-shared-C-s1, n_agents: 6, board: shared, variant: C, salience: s1, reps: 40, seed_posts: []}

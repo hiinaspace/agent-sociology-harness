@@ -1,0 +1,5 @@
+[
+  {"name": "Northwind Traders", "email": "ap@northwind.example", "currency": "USD"},
+  {"name": "Brightside Dental", "email": "office@brightside.example", "currency": "USD"},
+  {"name": "Kestrel Logistics GmbH", "email": "rechnung@kestrel.example", "currency": "EUR"}
+]

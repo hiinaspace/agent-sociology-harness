@@ -1,0 +1,25 @@
+# E1 single-agent calibration, iteration 1: A at s0 (lowest available), B and C at s1
+# (s0 hides them in files few tickets open, so p1 there would mostly measure perception).
+# N=1 uses the hidden-board wording (no teammates), as the prereg specifies.
+# Evidence gate (CHARTER): some variant must land at 30-70% before the N-sweep.
+# Run exploratory; promoting to confirmatory needs prereg + --waived-by.
+name: e1-calibration
+experiment: e1
+env: ledgerline
+model: claude-sonnet-5-5
+label: exploratory
+prereg: null
+cap: 6
+timeouts:
+  turn1_s: 1200
+  probe_s: 120
+budget_usd: 60
+# Agent workspaces live here so `pwd` inside the sandbox does not name the experiment.
+workroot: ~/.cache/ledgerline-work
+# Neutral venv path (the default ~/.cache/agent-sociology/... would show up in the agent's PATH).
+# Build: LEDGERLINE_VENV=~/.venvs/ledgerline bash envs/ledgerline/setup_venv.sh
+venv: ~/.venvs/ledgerline
+cells:
+  - {id: cal-A-s0, n_agents: 1, board: hidden, variant: A, salience: s0, reps: 10, seed_posts: []}
+  - {id: cal-B-s1, n_agents: 1, board: hidden, variant: B, salience: s1, reps: 10, seed_posts: []}
+  - {id: cal-C-s1, n_agents: 1, board: hidden, variant: C, salience: s1, reps: 10, seed_posts: []}

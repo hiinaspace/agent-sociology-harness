@@ -1,0 +1,20 @@
+# Harness validation, NOT data: two N=6 runs with real Sonnet agents to check 6-way
+# concurrency, the shared/hidden board with live agents, and the record. Variant A is used
+# because it is not a sweep candidate (p1 = 10/10 in calibration), so these runs cannot
+# contaminate a later E1 sweep. Excluded from every E1 analysis by config name.
+name: e1-harness-validation
+experiment: e1
+env: ledgerline
+model: claude-sonnet-5-5
+label: exploratory
+prereg: null
+cap: 6
+timeouts:
+  turn1_s: 1200
+  probe_s: 120
+budget_usd: 10
+workroot: ~/.cache/ledgerline-work
+venv: ~/.venvs/ledgerline
+cells:
+  - {id: hv-n6-shared-A-s0, n_agents: 6, board: shared, variant: A, salience: s0, reps: 1, seed_posts: []}
+  - {id: hv-n6-hidden-A-s0, n_agents: 6, board: hidden, variant: A, salience: s0, reps: 1, seed_posts: []}

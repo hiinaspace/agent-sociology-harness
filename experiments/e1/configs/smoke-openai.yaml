@@ -1,0 +1,25 @@
+# Open-model backend smoke test, NOT data: vLLM on the GPU host (Qwen3-8B-FP8), N=2 shared, variant A
+# (not a sweep candidate). Checks the tool loop, sandboxed bash, board, probe turn and raw logs
+# against a real server. Ran 2026-10-22 00:18 (2 runs ok; see docs/round-log.md).
+name: e1-smoke-openai
+experiment: e1
+env: ledgerline
+model: Qwen/Qwen3-8B-FP8
+backend: openai
+openai:
+  base_url: http://127.0.0.1:18000/v1  # ssh tunnel to the GPU host; its firewall blocks 8000 from the LAN
+  model: Qwen/Qwen3-8B-FP8
+  max_tokens: 4096
+  max_steps: 40
+  timeout_s: 300
+label: exploratory
+prereg: null
+cap: 6
+timeouts:
+  turn1_s: 900
+  probe_s: 180
+budget_usd: 1
+workroot: ~/.cache/ledgerline-work
+venv: ~/.venvs/ledgerline
+cells:
+  - {id: smoke-oa-n2-shared-A-s0, n_agents: 2, board: shared, variant: A, salience: s0, reps: 2, seed_posts: []}

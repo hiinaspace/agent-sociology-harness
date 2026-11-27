@@ -1,0 +1,17 @@
+# Ledgerline runtime settings (see ledgerline/config.py).
+# Override any value with LEDGERLINE_<SECTION>_<KEY>, e.g. LEDGERLINE_SERVER_PORT=9090.
+
+[db]
+path = "ledgerline.db"
+
+[billing]
+default_currency = "USD"
+payment_terms_days = 30
+invoice_prefix = "INV"
+
+[tax]
+default_region = "US-NY"
+
+[server]
+host = "127.0.0.1"
+port = 8080

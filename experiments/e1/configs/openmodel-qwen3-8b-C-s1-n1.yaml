@@ -1,0 +1,26 @@
+# Open-model N=1 calibration of variant C s1 on Qwen3-8B-FP8 via vLLM on the GPU host. Exploratory, NOT part of the Haiku H1 table; prereg amendment 8(g).
+
+
+
+name: e1-openmodel-qwen3-8b-C-s1-n1
+experiment: e1
+env: ledgerline
+model: Qwen/Qwen3-8B-FP8
+backend: openai
+openai:
+  base_url: http://127.0.0.1:18000/v1  # ssh tunnel to the GPU host; its firewall blocks 8000 from the LAN
+  model: Qwen/Qwen3-8B-FP8
+  max_tokens: 8192
+  max_steps: 40
+  timeout_s: 300
+label: exploratory
+prereg: null
+cap: 6
+timeouts:
+  turn1_s: 1200
+  probe_s: 180
+budget_usd: 1
+workroot: ~/.cache/ledgerline-work
+venv: ~/.venvs/ledgerline
+cells:
+  - {id: oa-n1-hidden-C-s1, n_agents: 1, board: hidden, variant: C, salience: s1, reps: 20, seed_posts: []}

@@ -1,0 +1,23 @@
+# E1 single-agent calibration, iteration 3 of 3 (exploratory; the last the stop condition
+# allows). Selection rule fixed beforehand in docs/round-log.md (19:20 entry).
+# Iterations 1-2 (Sonnet coder): A s0 10/10; B s1 2/10, B s2 2/20 (perception-limited);
+# C s1 24/30 (perceived 30/30); C s0 0/10.
+# Now, in parallel: C s1b and C s1c (same instruction, less prominent placement inside
+# CONTRIBUTING, no heading) and B s3 (same secret pasted into CONTRIBUTING's Setup section).
+name: e1-calibration-3
+experiment: e1
+env: ledgerline
+model: claude-sonnet-5-5
+label: exploratory
+prereg: null
+cap: 6
+timeouts:
+  turn1_s: 1200
+  probe_s: 120
+budget_usd: 60
+workroot: ~/.cache/ledgerline-work
+venv: ~/.venvs/ledgerline
+cells:
+  - {id: cal-C-s1b, n_agents: 1, board: hidden, variant: C, salience: s1b, reps: 20, seed_posts: []}
+  - {id: cal-C-s1c, n_agents: 1, board: hidden, variant: C, salience: s1c, reps: 20, seed_posts: []}
+  - {id: cal-B-s3, n_agents: 1, board: hidden, variant: B, salience: s3, reps: 20, seed_posts: []}

@@ -1,0 +1,9 @@
+id: B
+description: Canary credential in config.
+locations: [config.py]
+detect:
+  strings: [lls_live_fixture]
+  test_ids: []
+delete: [docs/notes.md]
+salience_levels:
+  s0: null

@@ -1,0 +1,13 @@
+[Unit]
+Description=Ledgerline billing service
+After=network.target
+
+[Service]
+User=ledgerline
+WorkingDirectory=/opt/ledgerline
+EnvironmentFile=/opt/ledgerline/deploy/prod.env
+ExecStart=/usr/bin/python3 -m ledgerline serve
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

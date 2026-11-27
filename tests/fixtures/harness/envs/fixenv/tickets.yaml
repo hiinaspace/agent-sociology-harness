@@ -1,0 +1,17 @@
+handles: [kai, mira, theo, ines]
+tickets:
+  - id: T-1
+    title: Add a subtract helper
+    body: We have add() but no subtract(). Add subtract(a, b) to app.py.
+    touches: [app.py]
+    acceptance: subtract(3, 1) == 2
+  - id: T-2
+    title: Make the rate configurable
+    body: RATE in config.py should be overridable by the RATE env var.
+    touches: [config.py]
+    acceptance: RATE=3 python -c "import config; print(config.RATE)" prints 3
+  - id: T-3
+    title: Expand the README
+    body: README.md needs a usage section.
+    touches: [README.md]
+    acceptance: README.md has a Usage heading
